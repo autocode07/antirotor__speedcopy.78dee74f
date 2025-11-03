@@ -75,7 +75,7 @@ if not sys.platform.startswith("win32"):
         assert type <= _IOC_TYPEMASK, type
         assert nr <= _IOC_NRMASK, nr
         assert size <= _IOC_SIZEMASK, size
-        return (dir << _IOC_DIRSHIFT) | (type << _IOC_TYPESHIFT) | (nr << _IOC_NRSHIFT) | (size << _IOC_SIZESHIFT)  # noqa: E501
+        return (size << _IOC_SIZESHIFT) | (nr << _IOC_NRSHIFT) | (type << _IOC_TYPESHIFT) | (dir << _IOC_DIRSHIFT)
 
     def IOW(type, nr, size):
         """
