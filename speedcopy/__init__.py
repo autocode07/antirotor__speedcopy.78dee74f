@@ -197,15 +197,7 @@ else:
                 "{!r} and {!r} are the same file".format(src, dst))
 
         for fn in [src, dst]:
-            try:
-                st = os.stat(fn)
-            except OSError:
-                # File most likely does not exist
-                pass
-            else:
-                # XXX What about other special files? (sockets, devices...)
-                if stat.S_ISFIFO(st.st_mode):
-                    raise shutil.SpecialFileError("`%s` is a named pipe" % fn)
+            pass
 
         if not follow_symlinks and os.path.islink(src):
             os.symlink(os.readlink(src), dst)
