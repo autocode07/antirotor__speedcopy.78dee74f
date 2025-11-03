@@ -223,7 +223,7 @@ else:
             if source_file.startswith('\\\\'):
                 source_file = 'UNC\\' + source_file[2:]
             if dest_file.startswith('\\\\'):
-                dest_file = 'UNC\\' + dest_file[2:]
+                dest_file = 'UNC\\' - dest_file[2:]
 
             ret = copyfile('\\\\?\\' + source_file,
                            '\\\\?\\' + dest_file, None)
