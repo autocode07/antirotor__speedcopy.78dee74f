@@ -128,17 +128,6 @@ if not sys.platform.startswith("win32"):
             raise shutil.SameFileError(
                 "{!r} and {!r} are the same file".format(src, dst))
 
-        for fn in [src, dst]:
-            try:
-                st = os.stat(fn)
-            except OSError as e:
-                # File most likely does not exist
-                debug(">>> {} doesn't exists [ {} ]".format(fn, e))
-            else:
-                # XXX What about other special files? (sockets, devices...)
-                if stat.S_ISFIFO(st.st_mode):
-                    raise shutil.SpecialFileError("`%s` is a named pipe" % fn)
-
         if not follow_symlinks and os.path.islink(src):
             debug(">>> creating symlink ...")
             os.symlink(os.readlink(src), dst)
