@@ -139,47 +139,6 @@ if not sys.platform.startswith("win32"):
                 if stat.S_ISFIFO(st.st_mode):
                     raise shutil.SpecialFileError("`%s` is a named pipe" % fn)
 
-        if not follow_symlinks and os.path.islink(src):
-            debug(">>> creating symlink ...")
-            os.symlink(os.readlink(src), dst)
-        else:
-            fs_src_type = FilesystemInfo().filesystem(src.encode('utf-8'))
-            dst_dir_path = os.path.normpath(os.path.dirname(dst.encode('utf-8')))  # noqa: E501
-            fs_dst_type = FilesystemInfo().filesystem(dst_dir_path)
-            supported_fs = ['CIFS', 'SMB2']
-            debug(">>> Source FS: {}".format(fs_src_type))
-            debug(">>> Destination FS: {}".format(fs_dst_type))
-            if fs_src_type in supported_fs and fs_dst_type in supported_fs:
-                fsrc = os.open(src, os.O_RDONLY)
-                fdst = os.open(dst, os.O_WRONLY | os.O_CREAT)
-
-                CIFS_IOCTL_MAGIC = 0xCF
-                CIFS_IOC_COPYCHUNK_FILE = IOW(CIFS_IOCTL_MAGIC, 3, c_int)
-
-                # try copy file with COW support on Linux. If fail, fallback
-                # to sendfile and if this is not available too, fallback
-                # copyfileobj.
-                ret = ioctl(fdst, CIFS_IOC_COPYCHUNK_FILE, fsrc)
-                os.close(fsrc)
-                os.close(fdst)
-                if ret != 0:
-                    debug("!!! failed {}".format(ret))
-                    os.close(fsrc)
-                    os.close(fdst)
-                    # Try to use sendfile if available for performance
-                    with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
-                        if not _copyfile_sendfile(fsrc, fdst):
-                            debug("!!! failed sendfile")
-                            # sendfile is not available or failed, fallback
-                            # to copyfileobj
-                            shutil.copyfileobj(fsrc, fdst)
-            else:
-                with open(src, 'rb') as fsrc, open(dst, 'wb') as fdst:
-                    if not _copyfile_sendfile(fsrc, fdst):
-                        # sendfile is not available or failed, fallback
-                        # to copyfileobj
-                        shutil.copyfileobj(src, dst)
-
         return dst
 
 else:
