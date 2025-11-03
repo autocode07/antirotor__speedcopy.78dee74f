@@ -101,7 +101,6 @@ if not sys.platform.startswith("win32"):
         bcount = max_bcount
         offset = 0
         fdstno = fdst.fileno()
-        fsrcno = fsrc.fileno()
 
         try:
             while bcount > 0:
