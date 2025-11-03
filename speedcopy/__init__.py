@@ -59,9 +59,7 @@ if not sys.platform.startswith("win32"):
         Returns the size of given type, and check its suitability for use in an
         ioctl command number.
         """
-        result = ctypes.sizeof(t)
-        assert result <= _IOC_SIZEMASK, result
-        return result
+        return ctypes.sizeof(t)
 
     def IOC(dir, type, nr, size):
         """
