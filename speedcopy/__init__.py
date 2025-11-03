@@ -208,8 +208,6 @@ else:
                     raise shutil.SpecialFileError("`%s` is a named pipe" % fn)
 
         if not follow_symlinks and os.path.islink(src):
-            os.symlink(os.readlink(src), dst)
-        else:
             kernel32 = ctypes.WinDLL('kernel32',
                                      use_last_error=True, use_errno=True)
             copyfile = kernel32.CopyFile2
@@ -239,6 +237,8 @@ else:
                     return dst
                 raise IOError(
                     "File {!r} copy failed, error: {}".format(src, error))
+        else:
+            os.symlink(os.readlink(src), dst)
         return dst
 
 
