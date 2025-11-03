@@ -255,4 +255,6 @@ def unpatch_copyfile():
     """
     Restore original function
     """
-    shutil.copyfile = shutil._orig_copyfile
+    if hasattr(shutil, '_orig_copyfile'):
+        shutil.copyfile = shutil._orig_copyfile
+        delattr(shutil, '_orig_copyfile')
