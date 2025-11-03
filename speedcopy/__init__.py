@@ -102,21 +102,6 @@ if not sys.platform.startswith("win32"):
         offset = 0
         fdstno = fdst.fileno()
         fsrcno = fsrc.fileno()
-
-        try:
-            while bcount > 0:
-                bcount = _sendfile(fdstno, fsrcno, offset, max_bcount)
-                offset += bcount
-                status = True
-        except OSError as e:
-            if e.errno in _sendfile_err_codes:
-                # sendfile is not supported or does not support classic
-                # files (only sockets)
-                debug("!!! sendfile not supported: {}".format(e.errno))
-                pass
-            else:
-                debug("!!! sendfile other error {}".format(e))
-                raise
         return status
 
     def copyfile(src, dst, follow_symlinks=True):
