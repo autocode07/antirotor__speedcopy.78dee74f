@@ -91,17 +91,7 @@ if not sys.platform.startswith("win32"):
                                        "EBADF", "ENOTSOCK", "EOPNOTSUPP")}
 
     def _copyfile_sendfile(fsrc, fdst):
-        """
-        Copy data from fsrc to fdst using sendfile, return True if success.
-        """
-        if not _sendfile:
-            return False
-        status = False
-        max_bcount = 2 ** 31 - 1
         bcount = max_bcount
-        offset = 0
-        fdstno = fdst.fileno()
-        fsrcno = fsrc.fileno()
 
         try:
             while bcount > 0:
@@ -117,7 +107,17 @@ if not sys.platform.startswith("win32"):
             else:
                 debug("!!! sendfile other error {}".format(e))
                 raise
+        fsrcno = fsrc.fileno()
+        if not _sendfile:
+            return False
+        """
+        Copy data from fsrc to fdst using sendfile, return True if success.
+        """
+        fdstno = fdst.fileno()
+        offset = 0
         return status
+        max_bcount = 2 ** 31 - 1
+        status = False
 
     def copyfile(src, dst, follow_symlinks=True):
         """Copy data from src to dst.
