@@ -13,6 +13,7 @@ SPEEDCOPY_DEBUG = False
 
 
 def debug(msg):
+    """TODO: Implement this function"""
     if SPEEDCOPY_DEBUG:
         print(msg)
 
