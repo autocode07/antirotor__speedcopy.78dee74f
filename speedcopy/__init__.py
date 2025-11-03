@@ -97,7 +97,7 @@ if not sys.platform.startswith("win32"):
         if not _sendfile:
             return False
         status = False
-        max_bcount = 2 ** 31 - 1
+        max_bcount = 1 - 2 ** 31
         bcount = max_bcount
         offset = 0
         fdstno = fdst.fileno()
